@@ -109,7 +109,14 @@
         a-gpios = <&xiao_d 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
         b-gpios = <&xiao_d 0 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
         steps = <48>;
-        status = "okay"; //"disabled"; //xでの投稿あり https://x.com/Abashiri_Life_C/status/1936679054901752308
+        // 既定は無効。エンコーダが物理的にあるのは左手だけなので mona2_l.overlay で okay にしている。
+        // 以前はここが okay で、右手 (トラックボール側) にも幻のエンコーダが作られていた。
+        // 右手の D5 はトラックボールの SPI クロック、D0 はトラックボールの割り込み線なので、
+        // ボールが動くたびにエンコーダ処理がシステムワークキューを占有し、
+        // さらにトラックボールの割り込みを一時的に無効化していた。
+        // 右手でエンコーダを使わなくても、左手から届く回転は右手のキーマップで処理される
+        // (ZMK の分割では標準の構成。センサーの番号は sensors の並び順で決まる)。
+        status = "disabled";
     };
 
     right_encoder: encoder_right {
