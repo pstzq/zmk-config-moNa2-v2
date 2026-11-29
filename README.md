@@ -153,7 +153,7 @@ Shift PgUp PgDn  —   —                              🔅  ⏮   ⏯   ⏭  �
 2. Actions の完了後、実行ページ下部の **Artifacts > firmware** をダウンロード
 3. **`settings_reset.uf2` を左右両方に先に書き込む**
 4. `mona2_l-*.uf2` → 左手、`mona2_r-*.uf2` → 右手
-   （黒い自作個体の右手には `mona2_r_black-*.uf2`。中身は同じで Bluetooth 名が `mona2-black` になる）
+   （黒い自作個体の右手には `mona2_r_diy-*.uf2`。中身は同じで Bluetooth 名が `moNa2-DIY` になる）
 5. BLE を再ペアリング（BT0=Mac / BT1・BT2=Windows）
 
 > **ZMK v0.4 移行版（2026-08）を初めて書き込むときは手順3が必須です。** Zephyr 3.5 → 4.1 で設定領域の構造が変わっているため、`settings_reset` を挟まないと起動しない・挙動が壊れる可能性があります。BLE ペアリングは全消去されます。
