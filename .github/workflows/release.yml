@@ -82,6 +82,7 @@ jobs:
 
           1. **`settings_reset-*.uf2` を左右両方に先に書き込む**
           2. `mona2_l-*.uf2` → 左手 / `mona2_r-*.uf2` → 右手
+             （黒い自作個体の右手は `mona2_r_black-*.uf2`。Bluetooth 名が `mona2-black` になる）
           3. BLE を再ペアリング（BT0=Mac / BT1・BT2=Windows）
 
           > 手順1は省略しないでください。ZMK v0.4（Zephyr 4.1）で設定領域の構造が

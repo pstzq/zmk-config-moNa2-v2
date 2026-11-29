@@ -26,6 +26,15 @@ include:
     shield: mona2_r rgbled_adapter
     snippet: studio-rpc-usb-uart
     artifact-name: mona2_r
+  # 黒い moNa2（自作個体）の右手用。中身は mona2_r と同じで、
+  # Bluetooth 表示名だけ "mona2-black" に変える (config/black/mona2_r_black.conf)。
+  # 左手は名前を出さないので共通の mona2_l をそのまま使う。
+  # config/ 直下に置くと ZMK が自動で拾う対象と紛らわしいのでサブフォルダに分けている。
+  - board: xiao_ble/nrf52840/zmk
+    shield: mona2_r rgbled_adapter
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DEXTRA_CONF_FILE=${GITHUB_WORKSPACE}/config/black/mona2_r_black.conf
+    artifact-name: mona2_r_black
   - board: xiao_ble/nrf52840/zmk
     shield: mona2_l rgbled_adapter
     artifact-name: mona2_l
