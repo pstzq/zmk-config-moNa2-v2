@@ -27,8 +27,8 @@ include:
     snippet: studio-rpc-usb-uart
     artifact-name: mona2_r
   # 黒い moNa2（自作個体 = DIY）の右手用。中身は mona2_r と同じで、
-  # Bluetooth 表示名だけ "moNa2-DIY" に変える (config/diy/mona2_r_diy.conf)。
-  # 左手は名前を出さないので共通の mona2_l をそのまま使う。
+  # Bluetooth 表示名を "moNa2-DIY" に変え、デバウンスを延ばす (config/diy/mona2_r_diy.conf)。
+  # 左手は mona2_l_diy (下) を使う。
   # config/ 直下に置くと ZMK が自動で拾う対象と紛らわしいのでサブフォルダに分けている。
   - board: xiao_ble/nrf52840/zmk
     shield: mona2_r rgbled_adapter
@@ -38,6 +38,12 @@ include:
   - board: xiao_ble/nrf52840/zmk
     shield: mona2_l rgbled_adapter
     artifact-name: mona2_l
+  # 黒い moNa2（DIY）の左手用。中身は mona2_l と同じで、チャタリング対策の
+  # デバウンス設定だけ追加する (config/diy/mona2_l_diy.conf)。購入機の左手は mona2_l のまま。
+  - board: xiao_ble/nrf52840/zmk
+    shield: mona2_l rgbled_adapter
+    cmake-args: -DEXTRA_CONF_FILE=${GITHUB_WORKSPACE}/config/diy/mona2_l_diy.conf
+    artifact-name: mona2_l_diy
   - board: xiao_ble/nrf52840/zmk
     shield: settings_reset
     artifact-name: settings_reset
