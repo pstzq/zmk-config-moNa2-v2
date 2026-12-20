@@ -9,6 +9,7 @@ keymap-drawer は US(ANSI)基準でキーコードを描画するため、JIS運
 使い方:
     python jis_relabel.py <入力(US版yaml)> <出力(JIS版yaml)>
 """
+import re
 import sys
 import yaml
 
@@ -48,6 +49,28 @@ WIN_MODS = {"LGUI": "Win", "RGUI": "Win", "LALT": "Alt", "RALT": "Alt"}
 NUM_KEYS = {"EQUAL": "=", "MINUS": "-", "DOT": "."}
 
 
+# keymap-drawer は &lt/&mo で層に入るキーしか「押さえているキー」(held) として塗らない。
+# 独自 hold-tap やコンボで入るキーもここで塗る。キーは層名 (見出しの「· 名前 —」の部分)
+EXTRA_HELD = {
+    "CLICK": [26],      # 「B の一つ右」(clk_caps 長押し)。Del(41) は keymap-drawer が塗る
+    "BLE":   [38, 39],  # 英数 + かな 長押し (コンボ)
+    "NAV-M": [38, 39],  # 英数・かな のどちらの長押しでも入る (keymap-drawer は片方しか塗らない)
+    "NAV-W": [38, 39],
+}
+
+
+# 塗るだけでは入り方が分からないキーに添える文字。BLE は2キー同時押し(コンボ)で入る
+HELD_LABEL = {
+    ("BLE", 38): {"t": "英数", "h": "同時押し"},
+    ("BLE", 39): {"t": "かな", "h": "同時押し"},
+}
+
+
+def layer_short_name(heading: str) -> str:
+    m = re.search(r"·\s*(\S+)\s*—", heading)
+    return m.group(1) if m else heading
+
+
 def label_map(layer: str) -> dict:
     m = dict(US_TO_JIS)
     m.update(COMMON)
@@ -72,7 +95,14 @@ def main():
     data.pop("layout", None)  # 物理レイアウトは -j で外部指定する
     for name, keys in data.get("layers", {}).items():
         m = label_map(name)
-        data["layers"][name] = [conv(k, m) for k in keys]
+        keys = [conv(k, m) for k in keys]
+        # &to WIN は keymap-drawer だと「WIN / toggle」と出て紛らわしいので「→ WIN」に
+        keys = [{"t": "→ WIN"} if isinstance(k, dict) and k.get("t") == "WIN" and k.get("h") == "toggle"
+                and "BLE" in name else k for k in keys]
+        for pos in EXTRA_HELD.get(layer_short_name(name), []):
+            if pos < len(keys):
+                keys[pos] = dict(HELD_LABEL.get((layer_short_name(name), pos), {}), type="held")
+        data["layers"][name] = keys
     common = dict(US_TO_JIS)
     common.update(COMMON)
     for c in data.get("combos", []) or []:
