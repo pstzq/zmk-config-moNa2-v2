@@ -2041,20 +2041,20 @@ text.footer { font-size: 13px; stroke: none; }
 <g transform="translate(493, 29)" class="key keypos-5">
 <rect rx="9" ry="9" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<text x="0" y="-4" class="key tap">BT0</text>
-<text x="0" y="24" class="key hold">Mac</text>
+<text x="0" y="-4" class="key tap">BT</text>
+<text x="0" y="24" class="key hold">0</text>
 </g>
 <g transform="translate(551, 29)" class="key keypos-6">
 <rect rx="9" ry="9" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<text x="0" y="-4" class="key tap">BT1</text>
-<text x="0" y="24" class="key hold">Win</text>
+<text x="0" y="-4" class="key tap">BT</text>
+<text x="0" y="24" class="key hold">1</text>
 </g>
 <g transform="translate(609, 29)" class="key keypos-7">
 <rect rx="9" ry="9" x="-26" y="-26" width="52" height="52" class="key side"/>
 <rect rx="4" ry="4" x="-20" y="-24" width="40" height="40" class="key"/>
-<text x="0" y="-4" class="key tap">BT2</text>
-<text x="0" y="24" class="key hold">Win</text>
+<text x="0" y="-4" class="key tap">BT</text>
+<text x="0" y="24" class="key hold">2</text>
 </g>
 <g transform="translate(667, 29)" class="key keypos-8">
 <rect rx="9" ry="9" x="-26" y="-26" width="52" height="52" class="key side"/>
