@@ -8,3 +8,14 @@ config MONA2_INPUT_PROCESSOR_SPEED_ACCEL
       slowed down for precise aiming and fast flicks are sped up.
       Built automatically when a "mona2,input-processor-speed-accel"
       node is enabled in the devicetree (right half only).
+
+config MONA2_DEFAULT_LAYER_SEED
+    bool "Seed per-connection default layers on first boot"
+    default y
+    depends on ZMK_DEFAULT_LAYER && ZMK_CUSTOM_SETTINGS
+    depends on !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
+    help
+      zmk-feature-default-layer starts with every connection unset (= layer 0).
+      This writes moNa2's intended mapping (BT0/BT4=MAC, BT1-3=WIN, USB=OS
+      detection) into the entries that are still unset, once settings are
+      loaded. Entries changed from the Web UI are left alone.

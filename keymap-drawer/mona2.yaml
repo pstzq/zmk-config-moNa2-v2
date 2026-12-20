@@ -2,30 +2,30 @@ layout: {zmk_keyboard: mona2}
 combos:
 - p: [11, 12]
   k: TAB
-  l: ["1 · WIN — ベース (Windows)", "0 · MAC — ベース (Mac)"]
+  l: ["1 · WIN — ベース (Windows) · BT1〜3 で自動", "0 · MAC — ベース (Mac・iPhone) · BT0 / BT4 で自動"]
 - p: [12, 13]
   k: Sft+TAB
-  l: ["1 · WIN — ベース (Windows)", "0 · MAC — ベース (Mac)"]
+  l: ["1 · WIN — ベース (Windows) · BT1〜3 で自動", "0 · MAC — ベース (Mac・iPhone) · BT0 / BT4 で自動"]
 - p: [38, 39]
   k: {t: ESC, h: BLE}
-  l: ["1 · WIN — ベース (Windows)", "0 · MAC — ベース (Mac)", "2 · O24 — 代替配列 · Q+P でトグル"]
+  l: ["1 · WIN — ベース (Windows) · BT1〜3 で自動", "0 · MAC — ベース (Mac・iPhone) · BT0 / BT4 で自動", "2 · O24 — 代替配列 · Q+P でトグル"]
 - p: [17, 18]
   k: Gui+C
-  l: ["0 · MAC — ベース (Mac)"]
+  l: ["0 · MAC — ベース (Mac・iPhone) · BT0 / BT4 で自動"]
 - p: [17, 18]
   k: Ctl+C
-  l: ["1 · WIN — ベース (Windows)"]
+  l: ["1 · WIN — ベース (Windows) · BT1〜3 で自動"]
 - p: [18, 19]
   k: Gui+V
-  l: ["0 · MAC — ベース (Mac)"]
+  l: ["0 · MAC — ベース (Mac・iPhone) · BT0 / BT4 で自動"]
 - p: [18, 19]
   k: Ctl+V
-  l: ["1 · WIN — ベース (Windows)"]
+  l: ["1 · WIN — ベース (Windows) · BT1〜3 で自動"]
 - p: [0, 9]
   k: {t: O24, h: toggle}
-  l: ["0 · MAC — ベース (Mac)", "1 · WIN — ベース (Windows)", "2 · O24 — 代替配列 · Q+P でトグル"]
+  l: ["0 · MAC — ベース (Mac・iPhone) · BT0 / BT4 で自動", "1 · WIN — ベース (Windows) · BT1〜3 で自動", "2 · O24 — 代替配列 · Q+P でトグル"]
 layers:
-  "0 · MAC — ベース (Mac)":
+  "0 · MAC — ベース (Mac・iPhone) · BT0 / BT4 で自動":
   - {t: Q, h: SNAP-M}
   - W
   - E
@@ -68,7 +68,7 @@ layers:
   - {t: LANG1, h: NAV-M}
   - {t: ⏎, h: NUM}
   - {t: DEL, h: CLICK}
-  "1 · WIN — ベース (Windows)":
+  "1 · WIN — ベース (Windows) · BT1〜3 で自動":
   - {t: Q, h: SNAP-W}
   - W
   - E
@@ -102,7 +102,7 @@ layers:
   - COMMA
   - DOT
   - {t: FSLH, h: RSHFT}
-  - LCTRL
+  - {t: ⏎, h: LCTRL}
   - LGUI
   - LALT
   - {t: BSPC, h: LCTRL}
@@ -207,30 +207,30 @@ layers:
   - '7'
   - '8'
   - '9'
-  - DIVIDE
+  - PLUS
   - F6
   - F7
   - F8
   - F9
   - F10
-  - {t: ▽, type: trans}
-  - PLUS
+  - EQUAL
+  - '0'
   - '4'
   - '5'
   - '6'
   - MINUS
   - F11
   - F12
+  - SEMI
+  - SQT
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - '0'
+  - APP
+  - Sft+INT1
+  - DOT
   - '1'
   - '2'
   - '3'
-  - DOT
+  - DIVIDE
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -326,13 +326,7 @@ layers:
   - {t: ▽, type: trans}
   - ⏎
   - DEL
-  "7 · MOUSE — 自動マウス層 · ボールを動かすと自動 / 500ms 静止で復帰":
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  "7 · CLICK — クリック · ボールで自動 / Del・caps 長押し":
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -346,12 +340,18 @@ layers:
   - {t: ▽, type: trans}
   - 左
   - 中
+  - {t: 右, h: PRECISE}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - 左
+  - 中
   - 右
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - 戻る
+  - PAN
+  - 進む
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -368,16 +368,16 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
+  - {type: held}
+  "8 · BLE — 接続と設定 · 英数+かな 長押し":
   - {t: ▽, type: trans}
-  "8 · BLE — 接続と設定 · 英数+かな":
+  - {t: WIN, h: toggle}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: BT0, h: Mac}
-  - {t: BT1, h: Win}
-  - {t: BT2, h: Win}
+  - {t: BT, h: '0'}
+  - {t: BT, h: '1'}
+  - {t: BT, h: '2'}
   - {t: BT, h: '3'}
   - {t: BT, h: '4'}
   - {t: ▽, type: trans}
@@ -455,7 +455,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  "10 · SNAP-M — ウィンドウ整列 (Mac/Rectangle) · Q 長押し + ボール":
+  "10 · SNAP-M — ウィンドウ整列 (Mac) · Q 長押し + ボール":
   - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -541,93 +541,7 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  "12 · CURSOR — 予約 (未使用)":
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  "13 · CLICK — クリック層 · Del or caps 長押し":
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - 左
-  - 中
-  - 右
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - 左
-  - 中
-  - 右
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - 戻る
-  - {t: ▽, type: trans}
-  - 進む
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - 戻る
-  - {t: ▽, type: trans}
-  - 進む
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
-  - {type: held}
-  "14 · PRECISE — 精密モード · F 長押し(400ms) + ボール":
+  "12 · PRECISE — 精密モード · F 長押し(400ms) + ボール":
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
