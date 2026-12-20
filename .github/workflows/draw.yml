@@ -11,6 +11,7 @@ on:
       - "keymap_drawer.config.yaml"
       - "boards/shields/mona2/mona2.dtsi"
       - "scripts/jis_relabel.py"
+      - "scripts/drawer_enrich.py"
       - "scripts/mona2_info.json"
       - "scripts/draw_behavior.py"
       - "scripts/draw_statemachine.py"

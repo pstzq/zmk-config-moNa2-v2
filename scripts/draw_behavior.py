@@ -94,7 +94,7 @@ BALL_PRECISE = ("#16263a", "#58a6ff", "カーソル（{} 速）")
 
 # ── Design tokens (aligned with keymap-drawer) ──────────────────────────────────
 
-FONT     = "SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace"
+FONT     = '-apple-system, "Segoe UI", "Hiragino Sans", "Noto Sans JP", Roboto, sans-serif'
 # DYA Studio 風のダークテーマ (2026-12)
 C_BG     = "#1e1e1e"
 C_BG_ALT = "#252525"
@@ -123,16 +123,17 @@ def rect(x, y, w, h, fill, rx=None, stroke=None, stroke_width=None):
 def text(x, y, txt, anchor="start", size=13, bold=False, fill=C_TEXT):
     fw = "bold" if bold else "normal"
     return (f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}"'
-            f' font-family="{FONT}" font-weight="{fw}" fill="{fill}">{txt}</text>')
+            f" font-family='{FONT}'"
+            f' font-weight="{fw}" fill="{fill}">{txt}</text>')
 
 def line(x1, y1, x2, y2, color=C_BORDER, width=1):
     return f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{color}" stroke-width="{width}"/>'
 
 def pill(cx, cy, label, bg, fg, min_w=90):
-    pw = max(len(label) * 7 + 20, min_w)
+    pw = max(int(sum(11 if ord(ch) > 0x2000 else 6.5 for ch in label)) + 24, min_w)
     ph = 22
     px, py = cx - pw // 2, cy - ph // 2
-    return (rect(px, py, pw, ph, bg, rx=11, stroke=fg, stroke_width="0.8")
+    return (rect(px, py, pw, ph, bg, rx=11)
             + text(cx, cy + 4, label, anchor="middle", size=11, bold=True, fill=fg))
 
 # ── Main SVG builder ────────────────────────────────────────────────────────────
@@ -147,11 +148,11 @@ def build(display_names, aml, scroll_layers, pan_layers, gesture_layers, keybind
     out.append(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
 
     # background
-    out.append(rect(0, 0, W, H, C_BG, rx=6))
+    out.append(rect(0, 0, W, H, C_BG, rx=10))
 
     # title
     out.append(text(PAD, TITLE_H // 2 + 6,
-                    "moNa2 — Layer &amp; Trackball Behavior",
+                    "moNa2 — 各レイヤーとトラックボールの動き",
                     anchor="start", size=14, bold=True, fill=C_TEXT))
     out.append(line(0, TITLE_H, W, TITLE_H))
 
@@ -160,11 +161,11 @@ def build(display_names, aml, scroll_layers, pan_layers, gesture_layers, keybind
     out.append(rect(0, hy, W, HEAD_H, C_BG_ALT))
     for col_x, col_w, label in [
         (CX[0], CW[0], "#"),
-        (CX[1], CW[1], "Layer"),
-        (CX[2], CW[2], "Activation"),
-        (CX[3], CW[3], "Trackball"),
+        (CX[1], CW[1], "レイヤー"),
+        (CX[2], CW[2], "入り方"),
+        (CX[3], CW[3], "トラックボール"),
     ]:
-        center = label in ("#", "Trackball")
+        center = label in ("#", "トラックボール")
         tx     = col_x + (col_w // 2 if center else 8)
         out.append(text(tx, hy + HEAD_H // 2 + 5, label,
                         anchor="middle" if center else "start",
@@ -226,7 +227,7 @@ def build(display_names, aml, scroll_layers, pan_layers, gesture_layers, keybind
             out.append(line(cx_div, ry, cx_div, ry + ROW_H))
 
     # outer border (drawn last to sit on top of row backgrounds)
-    out.append(rect(0, 0, W, H, "none", rx=6, stroke=C_BORDER, stroke_width="1"))
+    out.append(rect(0, 0, W, H, "none", rx=10, stroke=C_BORDER, stroke_width="1"))
 
     # footer
     fy = TITLE_H + HEAD_H + n * ROW_H + PAD

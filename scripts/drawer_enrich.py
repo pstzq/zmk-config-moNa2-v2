@@ -129,30 +129,48 @@ def to_yaml(combos: list[dict]) -> str:
     return "\n".join(lines) + "\n"
 
 
-# 図の見出し用の長い名前。キーは keymap-drawer が出す層名
-# （= config/mona2.keymap の display-name）。層を増やしたらここにも足すこと。
-# 未登録の層はそのままの名前で描かれるので、抜けても図は壊れない。
-LAYER_HEADINGS = {
-    "MAC":    "0 · MAC — ベース (Mac)",
-    "WIN":    "1 · WIN — ベース (Windows)",
-    "O24":    "2 · O24 — 代替配列 · Q+P でトグル",
-    "SYM":    "3 · SYM — 記号 · Space 長押し",
-    "NUM":    "4 · NUM — 数字 · Enter 長押し",
-    "NAV-M":  "5 · NAV-M — 矢印/ナビ (Mac) · 英数 or かな 長押し",
-    "NAV-W":  "6 · NAV-W — 矢印/ナビ (Win) · 英数 or かな 長押し",
-    "MOUSE":  "7 · MOUSE — 自動マウス層 · ボールを動かすと自動 / 500ms 静止で復帰",
-    "BLE":    "8 · BLE — 接続と設定 · 英数+かな",
-    "PAN":    "9 · PAN — パン (2Dスクロール) · P 長押し + ボール",
-    "SNAP-M": "10 · SNAP-M — ウィンドウ整列 (Mac/Rectangle) · Q 長押し + ボール",
-    "SNAP-W": "11 · SNAP-W — ウィンドウ整列 (Win) · Q 長押し + ボール",
-    "CURSOR": "12 · CURSOR — 予約 (未使用)",
-    "CLICK":  "13 · CLICK — クリック層 · Del or caps 長押し",
-    "PRECISE": "14 · PRECISE — 精密モード · F 長押し(400ms) + ボール",
+# 図の見出しに併記する役割と入り方。キーは keymap-drawer が出す層名
+# （= config/mona2.keymap の display-name）。層番号は YAML 上の並び順から自動で振るので、
+# 層を足し引きしても番号の手直しは要らない。未登録の層は説明なしで描かれる。
+LAYER_DESC = {
+    "MAC":     "ベース (Mac・iPhone) · BT0 / BT4 で自動",
+    "WIN":     "ベース (Windows) · BT1〜3 で自動",
+    "O24":     "代替配列 · Q+P でトグル",
+    "SYM":     "記号 · Space 長押し",
+    "NUM":     "数字 · Enter 長押し",
+    "NAV-M":   "矢印/ナビ (Mac) · 英数 or かな 長押し",
+    "NAV-W":   "矢印/ナビ (Win) · 英数 or かな 長押し",
+    "CLICK":   "クリック · ボールで自動 / Del・caps 長押し",
+    "BLE":     "接続と設定 · 英数+かな 長押し",
+    "PAN":     "パン (2Dスクロール) · P 長押し + ボール",
+    "SNAP-M":  "ウィンドウ整列 (Mac) · Q 長押し + ボール",
+    "SNAP-W":  "ウィンドウ整列 (Win) · Q 長押し + ボール",
+    "PRECISE": "精密モード · F 長押し(400ms) + ボール",
 }
 
 
+def layer_headings(doc: str) -> dict[str, str]:
+    """YAML の layers: に出てくる順に番号を振って見出しを作る。"""
+    names, in_layers = [], False
+    for line in doc.splitlines():
+        if re.match(r"^layers:\s*$", line):
+            in_layers = True
+            continue
+        if in_layers:
+            m = re.match(r"^  ([^\s:][^:]*):\s*$", line)
+            if m:
+                names.append(m.group(1).strip('"'))
+            elif re.match(r"^\S", line):
+                break
+    out = {}
+    for i, n in enumerate(names):
+        desc = LAYER_DESC.get(n)
+        out[n] = f"{i} · {n} — {desc}" if desc else f"{i} · {n}"
+    return out
+
+
 def rename_layer_headings(doc: str) -> tuple[str, int]:
-    """`layers:` 直下のキー名を LAYER_HEADINGS に従って差し替える。
+    """`layers:` 直下のキー名を見出しに差し替える。
 
     YAML を読み書きし直すと keymap-drawer 特有の書式（`k: {t: .., h: ..}` の
     フロースタイル等）が崩れるので、行単位で置換する。
@@ -161,13 +179,14 @@ def rename_layer_headings(doc: str) -> tuple[str, int]:
     「コンボの層名が層定義に無い」場合バリデーションエラーで落ちる。
     見出しを変えるならこちらも必ず一緒に変える。
     """
+    headings = layer_headings(doc)
     out, renamed, in_layers = [], 0, False
     for line in doc.splitlines():
         # コンボの層参照。layers: セクションの外にあるのでここで先に処理する
         m_l = re.match(r"^(\s*l:\s*)\[(.*)\]\s*$", line)
         if m_l:
             names = [n.strip() for n in m_l.group(2).split(",") if n.strip()]
-            mapped = [f'"{LAYER_HEADINGS[n]}"' if n in LAYER_HEADINGS else n for n in names]
+            mapped = [f'"{headings[n]}"' if n in headings else n for n in names]
             out.append(f"{m_l.group(1)}[{', '.join(mapped)}]")
             continue
 
@@ -176,10 +195,9 @@ def rename_layer_headings(doc: str) -> tuple[str, int]:
             out.append(line)
             continue
         if in_layers:
-            # インデント2のキーがレイヤー名。1桁インデントの別セクションが来たら抜ける
             m = re.match(r"^  ([^\s:][^:]*):\s*$", line)
-            if m and m.group(1) in LAYER_HEADINGS:
-                out.append(f'  "{LAYER_HEADINGS[m.group(1)]}":')
+            if m and m.group(1) in headings:
+                out.append(f'  "{headings[m.group(1)]}":')
                 renamed += 1
                 continue
             if re.match(r"^\S", line):
