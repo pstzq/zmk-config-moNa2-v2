@@ -57,37 +57,33 @@ LAYER_COLOR = {
     "NUM":    "#28a745",
     "NAV-W":  "#e36209",
     "NAV-M":  "#e36209",
-    "MOUSE":  "#6f42c1",
     "BLE":    "#cb2431",
     "PAN":    "#0598a7",
     "SNAP-M": "#d03592",
     "SNAP-W": "#d03592",
-    "CURSOR": "#0075ca",
     "CLICK":   "#6f42c1",
     "PRECISE": "#6f42c1",
 }
 
 ACTIVATION = {
     "MAC":    "default  /  BT0",
-    "WIN":    "BT1  /  BT2",
+    "WIN":    "BT1  /  BT2  /  BLE層の W",
     "O24":    "Q + P 同時押し（トグル）",
     "SYM":    "Space 長押し",
     "NUM":    "Enter 長押し",
     "NAV-W":  "英数 or かな 長押し  (WIN ベース時)",
     "NAV-M":  "英数 or かな 長押し  (MAC ベース時)",
-    "MOUSE":  "ボール操作で自動遷移  /  500ms で復帰",
     "BLE":    "英数 ＆ かな  同時押し (コンボ)",
     "PAN":    "P 長押し",
     "SNAP-M": "Q 長押し  (MAC ベース時)",
     "SNAP-W": "Q 長押し  (WIN ベース時)",
-    "CURSOR": "— （未実装・予約済み）",
-    "CLICK":   "Del 長押し  /  caps_word 位置 長押し",
+    "CLICK":   "ボール操作で自動  /  Del 等 長押し",
     "PRECISE": "F 長押し（400ms）",
 }
 
 # (background, foreground, label)  — pastel fills consistent with keymap-drawer combo/held colors
 BALL_CURSOR  = ("#ddf4ff", "#0366d6", "カーソル")
-BALL_AUTO    = ("#dcffe4", "#28a745", "→ 自動で MOUSE へ")
+BALL_AUTO    = ("#dcffe4", "#28a745", "→ 自動で CLICK へ")
 BALL_SCROLL  = ("#dcffe4", "#28a745", "スクロール")
 BALL_BUTTONS = ("#f5d0f5", "#6f42c1", "MB1 · MB2 · MB3 · MB4 · MB5")
 BALL_VOLUME  = ("#fff3cd", "#856404", "ボリューム（エンコーダ共通）")
@@ -208,7 +204,7 @@ def build(display_names, aml, scroll_layers, pan_layers, gesture_layers, keybind
         elif i in keybind_layers:
             out.append(pill(ball_cx, cy, BALL_KEYBIND[2], BALL_KEYBIND[0], BALL_KEYBIND[1]))
         elif i in precise_layers:
-            # AML を通らないので「→ 自動で MOUSE へ」は付けない
+            # AML を通らないので「→ 自動で CLICK へ」は付けない
             out.append(pill(ball_cx, cy, BALL_PRECISE[2].format(xy_scale or "減速"),
                             BALL_PRECISE[0], BALL_PRECISE[1], min_w=CW[3] - 20))
         elif name == "CURSOR":
