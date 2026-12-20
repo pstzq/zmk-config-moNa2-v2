@@ -50,19 +50,19 @@ def parse_overlay(text):
 
 # Colors harmonized with keymap-drawer GitHub palette
 LAYER_COLOR = {
-    "MAC":    "#0366d6",
-    "WIN":    "#0366d6",
-    "O24":    "#6f42c1",
-    "SYM":    "#28a745",
-    "NUM":    "#28a745",
-    "NAV-W":  "#e36209",
-    "NAV-M":  "#e36209",
-    "BLE":    "#cb2431",
-    "PAN":    "#0598a7",
-    "SNAP-M": "#d03592",
-    "SNAP-W": "#d03592",
-    "CLICK":   "#6f42c1",
-    "PRECISE": "#6f42c1",
+    "MAC":    "#58a6ff",
+    "WIN":    "#58a6ff",
+    "O24":    "#bc8cff",
+    "SYM":    "#3fb950",
+    "NUM":    "#3fb950",
+    "NAV-W":  "#f0883e",
+    "NAV-M":  "#f0883e",
+    "BLE":    "#f85149",
+    "PAN":    "#39c5cf",
+    "SNAP-M": "#db61a2",
+    "SNAP-W": "#db61a2",
+    "CLICK":   "#bc8cff",
+    "PRECISE": "#bc8cff",
 }
 
 ACTIVATION = {
@@ -82,24 +82,25 @@ ACTIVATION = {
 }
 
 # (background, foreground, label)  — pastel fills consistent with keymap-drawer combo/held colors
-BALL_CURSOR  = ("#ddf4ff", "#0366d6", "カーソル")
-BALL_AUTO    = ("#dcffe4", "#28a745", "→ 自動で CLICK へ")
-BALL_SCROLL  = ("#dcffe4", "#28a745", "スクロール")
-BALL_BUTTONS = ("#f5d0f5", "#6f42c1", "MB1 · MB2 · MB3 · MB4 · MB5")
-BALL_VOLUME  = ("#fff3cd", "#856404", "ボリューム（エンコーダ共通）")
-BALL_PAN     = ("#d1ecf1", "#0598a7", "2D パン（自由スクロール）")
-BALL_GESTURE = ("#ffe8cc", "#e36209", "ジェスチャー（ウィンドウスナップ）")
-BALL_KEYBIND = ("#ddf4ff", "#0075ca", "矢印キー入力")
-BALL_PRECISE = ("#ddf4ff", "#0366d6", "カーソル（{} 速）")
+BALL_CURSOR  = ("#16263a", "#58a6ff", "カーソル")
+BALL_AUTO    = ("#14281a", "#3fb950", "→ 自動で CLICK へ")
+BALL_SCROLL  = ("#14281a", "#3fb950", "スクロール")
+BALL_BUTTONS = ("#261a38", "#bc8cff", "左右クリック・戻る/進む・C=パン")
+BALL_VOLUME  = ("#2e2612", "#d29922", "ボリューム（エンコーダ共通）")
+BALL_PAN     = ("#10292c", "#39c5cf", "2D パン（自由スクロール）")
+BALL_GESTURE = ("#2e1d10", "#f0883e", "ジェスチャー（ウィンドウスナップ）")
+BALL_KEYBIND = ("#16263a", "#58a6ff", "矢印キー入力")
+BALL_PRECISE = ("#16263a", "#58a6ff", "カーソル（{} 速）")
 
 # ── Design tokens (aligned with keymap-drawer) ──────────────────────────────────
 
 FONT     = "SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace"
-C_BG     = "#ffffff"
-C_BG_ALT = "#f6f8fa"
-C_BORDER = "#c9cccf"
-C_TEXT   = "#24292e"
-C_MUTED  = "#6a737d"
+# DYA Studio 風のダークテーマ (2026-12)
+C_BG     = "#1e1e1e"
+C_BG_ALT = "#252525"
+C_BORDER = "#3d3d3d"
+C_TEXT   = "#e8e8e8"
+C_MUTED  = "#9a9a9a"
 
 W       = 788
 ROW_H   = 44
@@ -183,7 +184,7 @@ def build(display_names, aml, scroll_layers, pan_layers, gesture_layers, keybind
         # col 0: index badge
         bx = CX[0] + CW[0] // 2
         out.append(rect(bx - 14, cy - 13, 28, 26, color, rx=4))
-        out.append(text(bx, cy + 5, str(i), anchor="middle", size=12, bold=True, fill="#ffffff"))
+        out.append(text(bx, cy + 5, str(i), anchor="middle", size=12, bold=True, fill="#111111"))
 
         # col 1: layer name
         star = " ★" if i == 0 else ""
@@ -207,15 +208,10 @@ def build(display_names, aml, scroll_layers, pan_layers, gesture_layers, keybind
             # AML を通らないので「→ 自動で CLICK へ」は付けない
             out.append(pill(ball_cx, cy, BALL_PRECISE[2].format(xy_scale or "減速"),
                             BALL_PRECISE[0], BALL_PRECISE[1], min_w=CW[3] - 20))
-        elif name == "CURSOR":
-            cw = 72; ch = 22
-            px = CX[3] + 10; py = cy - ch // 2
-            out.append(rect(px, py, cw, ch, "#f0f0f0", rx=11, stroke="#aaaaaa", stroke_width="0.8"))
-            out.append(text(px + cw // 2, cy + 4, "（なし）", anchor="middle", size=11, bold=True, fill="#888888"))
         elif i == aml:
             out.append(pill(ball_cx, cy, BALL_BUTTONS[2], BALL_BUTTONS[0], BALL_BUTTONS[1], min_w=CW[3] - 20))
         elif name == "BLE":
-            out.append(pill(ball_cx, cy, BALL_VOLUME[2], BALL_VOLUME[0], BALL_VOLUME[1]))
+            out.append(pill(ball_cx, cy, BALL_VOLUME[2], BALL_VOLUME[0], BALL_VOLUME[1], min_w=CW[3] - 20))
         else:
             cw = 72; ch = 22
             px = CX[3] + 10; py = cy - ch // 2
@@ -235,7 +231,7 @@ def build(display_names, aml, scroll_layers, pan_layers, gesture_layers, keybind
     # footer
     fy = TITLE_H + HEAD_H + n * ROW_H + PAD
     out.append(text(PAD, fy,
-                    "★ = デフォルト層（電源投入時）　　スクロール = NUM / NAV 層で有効",
+                    "★ = 層0（ベース層は接続先ごとに自動で MAC/WIN）　　スクロール = NUM / NAV 層で有効",
                     size=10, fill=C_MUTED))
 
     out.append('</svg>')

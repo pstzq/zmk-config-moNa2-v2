@@ -6,14 +6,14 @@
 
 draw_config:
   # ── 見た目 ──────────────────────────────────────────────
-  # GitHub のライト/ダークテーマに追従する。README に貼ったときに
-  # 白背景の図が浮かない
-  dark_mode: auto
+  # DYA Studio の画面に寄せたダーク・フラットな見た目 (2026-12)。
+  # GitHub のテーマに関係なく常にダークで描く (色は下の svg_extra_style で指定)
+  dark_mode: false
 
-  # 角を丸め、キーに側面を付けて立体感を出す
-  key_rx: 9.0
-  key_ry: 9.0
-  draw_key_sides: true
+  # 側面(立体感)は付けず、角丸も控えめにする
+  key_rx: 6.0
+  key_ry: 6.0
+  draw_key_sides: false
 
   key_w: 62.0
   key_h: 58.0
@@ -44,17 +44,26 @@ draw_config:
 
   # ── 追加スタイル ────────────────────────────────────────
   svg_extra_style: |
+    /* DYA Studio 風: 暗い背景 + 少しだけ明るいフラットなキー + 白文字 */
     svg.keymap { font-family: -apple-system, "Segoe UI", "Hiragino Sans",
-                 "Noto Sans JP", Roboto, sans-serif; }
+                 "Noto Sans JP", Roboto, sans-serif;
+                 background-color: #1e1e1e; fill: #e8e8e8; }
+    rect.key { fill: #2b2b2b; }
+    rect.key, rect.combo { stroke: #3d3d3d; stroke-width: 1; }
+    /* 層キー(押している間その層になるキー)は Studio の選択枠と同じシアン系で縁取る */
+    rect.held, rect.combo.held { fill: #123c45; stroke: #2fb5c9; }
+    rect.combo, rect.combo-separate { fill: #24343f; stroke: #4a6878; }
+    path.combo { stroke: #6b6b6b; }
+    text.trans { fill: #8a8a8a; }
     /* レイヤー見出し: 図の中で一番の道標なので大きく、はっきり */
-    text.label { font-size: 16px; font-weight: 700; letter-spacing: 0.01em; }
+    text.label { font-size: 16px; font-weight: 700; letter-spacing: 0.01em;
+                 fill: #ffffff; stroke: #1e1e1e; }
     /* コンボは他と混ざらないよう角丸を強めに */
     rect.combo { rx: 7px; ry: 7px; }
     /* hold 側の凡例は主役ではないので少し落とす */
-    text.hold { opacity: 0.78; }
+    text.hold { opacity: 0.7; }
     /* 万一 footer を使うことがあっても暴れないように保険をかけておく */
     text.footer { font-size: 13px; stroke: none; }
-
 
 # keymap-drawer はキーマップの「解析」時に使う設定を parse_config 配下に置く。
 # ラベル置換系(zmk_keycode_map / raw_binding_map / layer_legend_map)は

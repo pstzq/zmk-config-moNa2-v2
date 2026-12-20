@@ -12,35 +12,36 @@ ROOT   = Path(__file__).parent.parent
 OUTPUT = ROOT / "keymap-drawer" / "mona2_statemachine.svg"
 
 FONT   = "SFMono-Regular,Consolas,Liberation Mono,Menlo,monospace"
-C_BG   = "#ffffff"
-C_BOR  = "#c9cccf"
-C_TEXT = "#24292e"
-C_MUT  = "#6a737d"
+# DYA Studio 風のダークテーマ (2026-12)
+C_BG   = "#1e1e1e"
+C_BOR  = "#3d3d3d"
+C_TEXT = "#e8e8e8"
+C_MUT  = "#9a9a9a"
+C_NODE_TEXT = "#111111"   # 明るいアクセント色のノード上の文字
 
 LAYER_COLOR = {
-    "MAC":    "#0366d6", "WIN":    "#0366d6",
-    "O24":    "#6f42c1",
-    "SYM":    "#28a745", "NUM":    "#28a745",
-    "NAV-M":  "#e36209", "NAV-W":  "#e36209",
-    "MOUSE":  "#6f42c1",
-    "BLE":    "#cb2431",
-    "PAN":    "#0598a7",
-    "SNAP-M": "#d03592", "SNAP-W": "#d03592",
-    "CURSOR": "#cccccc",  # grayed: reserved but unimplemented
+    "MAC":    "#58a6ff", "WIN":    "#58a6ff",
+    "O24":    "#bc8cff",
+    "SYM":    "#3fb950", "NUM":    "#3fb950",
+    "NAV-M":  "#f0883e", "NAV-W":  "#f0883e",
+    "CLICK":  "#bc8cff", "PRECISE": "#bc8cff",
+    "BLE":    "#f85149",
+    "PAN":    "#39c5cf",
+    "SNAP-M": "#db61a2", "SNAP-W": "#db61a2",
 }
 
 W, H   = 860, 580
 NW, NH = 96, 32   # node box width / height
-MAC_C  = "#0366d6"
-WIN_C  = "#e36209"
-BT_C   = "#6a737d"
-O24_C  = "#6f42c1"
+MAC_C  = "#58a6ff"
+WIN_C  = "#f0883e"
+BT_C   = "#9a9a9a"
+O24_C  = "#bc8cff"
 
 # Node center positions
 NODES = {
     "SYM":    (140,  70),
     "NUM":    (268,  70),
-    "MOUSE":  (430,  70),
+    "CLICK":  (430,  70),
     "BLE":    (592,  70),
     "PAN":    (720,  70),
     "NAV-M":  (50,  238),
@@ -49,7 +50,7 @@ NODES = {
     "NAV-W":  (810, 238),
     "SNAP-M": (210, 402),
     "SNAP-W": (650, 402),
-    "CURSOR": (430, 470),  # reserved / unimplemented
+    "PRECISE": (430, 470),  # F 長押し
     "O24":    (588, 470),  # Q+P toggle
 }
 
@@ -58,25 +59,25 @@ NODES = {
 # color_key: "mac", "win", "bt", "o24", "hidden"
 EDGES = [
     # BT profile: handled specially as bidirectional
-    ("MAC", "WIN",    "BT profile",  0,    "bt"),
+    ("MAC", "WIN",    "接続先で自動",  0,    "bt"),
     # From MAC
     ("MAC", "NAV-M",  "英数/かな",   0,    "mac"),
     ("MAC", "SNAP-M", "Q",           0,    "mac"),
     ("MAC", "SYM",    "Space",       -18,  "mac"),
     ("MAC", "NUM",    "Enter",       -18,  "mac"),
-    ("MAC", "MOUSE",  "ボール操作",  -18,  "mac"),
+    ("MAC", "CLICK",  "ボール/Del",  -18,  "mac"),
     ("MAC", "BLE",    "英数+かな",   -18,  "mac"),
     ("MAC", "PAN",    "P",           -18,  "mac"),
-    ("MAC", "CURSOR", "Q",           -14,  "hidden"),  # CURSOR is unimplemented
+    ("MAC", "PRECISE", "F長押し",    -14,  "mac"),
     # From WIN
     ("WIN", "NAV-W",  "英数/かな",   0,    "win"),
     ("WIN", "SNAP-W", "Q",           0,    "win"),
     ("WIN", "SYM",    "Space",       +18,  "win"),
     ("WIN", "NUM",    "Enter",       +18,  "win"),
-    ("WIN", "MOUSE",  "ボール操作",  +18,  "win"),
+    ("WIN", "CLICK",  "ボール/Del",  +18,  "win"),
     ("WIN", "BLE",    "英数+かな",   +18,  "win"),
     ("WIN", "PAN",    "P",           +18,  "win"),
-    ("WIN", "CURSOR", "Q",           +14,  "hidden"),  # CURSOR is unimplemented
+    ("WIN", "PRECISE", "F長押し",    +14,  "win"),
     # O24 toggle (dashed, purple)
     ("MAC", "O24",    "Q+P",          0,   "o24"),
     ("WIN", "O24",    "Q+P",          0,   "o24"),
@@ -122,7 +123,7 @@ def quad_bezier(src, dst, offset):
 
 def svg_text(x, y, s, size=9, bold=False, fill=C_TEXT, anchor="middle", readable=True):
     fw = "bold" if bold else "normal"
-    stroke = ' stroke="white" stroke-width="3" paint-order="stroke"' if readable else ""
+    stroke = f' stroke="{C_BG}" stroke-width="3" paint-order="stroke"' if readable else ""
     return (f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{anchor}"'
             f' dominant-baseline="middle" font-family="{FONT}" font-size="{size}"'
             f' font-weight="{fw}" fill="{fill}"{stroke}>{s}</text>')
@@ -163,7 +164,7 @@ def build():
         ("MAC-only",  130, 211, MAC_C),
         ("WIN-only",  730, 211, WIN_C),
         ("Snap gestures", 340, 376, C_MUT),
-        ("Cursor / O24", 509, 445, C_MUT),
+        ("Precise / O24", 509, 445, C_MUT),
     ]:
         out.append(svg_text(lx, ly, lbl, size=9, fill=col, readable=False))
 
@@ -203,9 +204,9 @@ def build():
         col = LAYER_COLOR.get(name, C_MUT)
         x, y = cx - NW // 2, cy - NH // 2
         out.append(f'<rect x="{x}" y="{y}" width="{NW}" height="{NH}"'
-                   f' rx="5" fill="{col}" stroke="white" stroke-width="2"/>')
+                   f' rx="5" fill="{col}" stroke="{C_BG}" stroke-width="2"/>')
         star = " ★" if name == "MAC" else ""
-        out.append(svg_text(cx, cy, name + star, size=12, bold=True, fill="white",
+        out.append(svg_text(cx, cy, name + star, size=12, bold=True, fill=C_NODE_TEXT,
                             readable=False))
 
     # ── legend ──
@@ -214,13 +215,14 @@ def build():
     for col, lbl in [
         (MAC_C, "MAC ベース時の遷移"),
         (WIN_C, "WIN ベース時の遷移"),
-        (BT_C,  "BT profile 切替（双方向）"),
+        (BT_C,  "接続先ごとに自動切替"),
         (O24_C, "Q+P コンボ（トグル）"),
-        (C_MUT, "★ = デフォルト層　キー離し = 元の層に復帰"),
+        (C_MUT, "★ = 層0　キー離し = 元の層に復帰"),
     ]:
         out.append(f'<rect x="{lx}" y="{ly - 5}" width="16" height="3" rx="1" fill="{col}" opacity="0.8"/>')
         out.append(svg_text(lx + 20, ly, lbl, size=9, fill=C_MUT, anchor="start", readable=False))
-        lx += len(lbl) * 6 + 34
+        # 全角は半角の約2倍の幅なので、文字種で幅を見積もる
+        lx += sum(10 if ord(ch) > 0x2000 else 5.5 for ch in lbl) + 34
 
     # outer border
     out.append(f'<rect width="{W}" height="{H}" fill="none" rx="6" stroke="{C_BOR}" stroke-width="1"/>')
