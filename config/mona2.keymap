@@ -160,29 +160,6 @@
     };
 
     macros {
-        // OSをBTプロファイルに紐づけて切替 (BT0=Mac / BT1=Win / BT2=Win)
-
-        bt_mac0: bt_mac0 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&to MAC &bt BT_SEL 0>;
-            label = "BT_MAC0";
-        };
-
-        bt_win1: bt_win1 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&to WIN &bt BT_SEL 1>;
-            label = "BT_WIN1";
-        };
-
-        bt_win2: bt_win2 {
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&to WIN &bt BT_SEL 2>;
-            label = "BT_WIN2";
-        };
-
         // Mac: ⌘⇧4 → Space で「ウィンドウ単位」スクショ (2段操作をマクロ化)
 
         ss_window_mac: ss_window_mac {
@@ -430,10 +407,13 @@
             sensor-bindings = <&scroll_up_down>;
         };
 
+        // BT0=MacBook / BT1=私用PC / BT2=社用PC / BT3=未定 / BT4=iPhone
+        // ベース層(MAC/WIN)は接続先ごとに default-layer が自動で切り替える (config/mona2_r.conf 参照)。
+        // W の &to WIN は手動で WIN 層にしたいとき用 (次に接続先が変わると自動割り当てに戻る)
         ble_layer {
             display-name = "BLE";
             bindings = <
-&trans  &to WIN &trans  &trans  &trans                         &bt_mac0      &bt_win1  &bt_win2  &bt BT_SEL 3  &bt BT_SEL 4
+&trans  &to WIN &trans  &trans  &trans                         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
 &trans  &trans  &trans  &trans  &trans            &trans       &out OUT_TOG  &trans    &trans    &trans        &studio_unlock
 &trans  &trans  &trans  &trans  &trans  &trans    &bootloader  &trans        &trans    &trans    &trans        &bt BT_CLR
 &trans  &trans  &trans  &trans  &trans  &trans    &trans       &trans                                          &bt BT_CLR_ALL

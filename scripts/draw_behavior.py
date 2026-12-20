@@ -66,8 +66,8 @@ LAYER_COLOR = {
 }
 
 ACTIVATION = {
-    "MAC":    "default  /  BT0",
-    "WIN":    "BT1  /  BT2  /  BLE層の W",
+    "MAC":    "BT0 · BT4  /  USB(macOS·iOS)  自動",
+    "WIN":    "BT1〜3  /  USB(Win)  自動  /  BLE層の W",
     "O24":    "Q + P 同時押し（トグル）",
     "SYM":    "Space 長押し",
     "NUM":    "Enter 長押し",
