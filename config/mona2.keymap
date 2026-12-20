@@ -282,6 +282,22 @@
             bindings = <&mo>, <&kp>;
         };
 
+        // クリック層の F 用: 単押し=右クリック / 長押し(400ms)=精密層(PRECISE)
+        //
+        // ボールを触りながら F 長押しで精密モードに入る、という以前からの操作を残すため。
+        // F は AML を抜けないキー (excluded-positions) なので、ここを素の &mkp MB2 にすると
+        // F を押しても右クリックが出るだけで精密モードに入れなくなる。
+        // prec_ht と同じく tap-preferred: 400ms 経つまでは hold にならない。
+        // 代償: 右クリックは離した時に出る (右ボタンでのドラッグはできない)。
+        prec_click: prec_click {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <400>;
+            quick-tap-ms = <0>;
+            bindings = <&mo>, <&mkp>;
+        };
+
         // 左下: 長押し=Ctrl / 単押し=Enter
         //
         // &mt を使わないのは require-prior-idle-ms (MT_REQUIRE_PRIOR_IDLE_MS) を避けるため。
@@ -391,6 +407,7 @@
         //   - オートマウス(AML): ボールを動かすと自動で有効、止めて 500ms で解除
         //   - 長押し: DEL 長押し or 「Bの一つ右」長押し
         // 左手 S/D/F=左/中/右クリック・X/V=戻る/進む・C=押している間 PAN(2Dスクロール)
+        //      F は長押し(400ms)で精密層 (prec_click)
         // 右手 J/K/L=左/中/右クリック・M/.=戻る/進む
         // AML 中に左手でクリック/ドラッグできるよう、S/D/F/X/V/C は mona2_r.overlay の
         // &zip_temp_layer excluded-positions に入れてある (押しても AML が抜けない)。
@@ -399,7 +416,7 @@
             display-name = "CLICK";
             bindings = <
 &trans  &trans    &trans    &trans    &trans                                    &trans  &trans    &trans    &trans    &trans
-&trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans                  &trans            &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
+&trans  &mkp MB1  &mkp MB3  &prec_click PRECISE MB2  &trans    &trans            &trans  &mkp MB1  &mkp MB3  &mkp MB2  &trans
 &trans  &mkp MB4  &mo GESTURE_PAN  &mkp MB5  &trans  &trans   &trans            &trans  &mkp MB4  &trans    &mkp MB5  &trans
 &trans  &trans    &trans    &trans    &trans  &trans          &trans  &trans                                          &trans
             >;
